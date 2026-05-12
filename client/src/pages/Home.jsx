@@ -452,8 +452,12 @@ const Home = () => {
                { num: '02', title: 'Early Listings', desc: 'See new properties before they go public.' },
                { num: '03', title: 'Expert Advice', desc: 'Get help from our experienced real estate team.' }
             ].map((perk, i) => (
-              <div
+              <motion.div
                 key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15, duration: 0.6 }}
                 className="glass"
                 style={{ 
                    padding: isMobile ? '24px' : '40px', borderRadius: '32px', position: 'relative',
@@ -465,7 +469,7 @@ const Home = () => {
                 </div>
                 <h3 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>{perk.title}</h3>
                 <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6 }}>{perk.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
