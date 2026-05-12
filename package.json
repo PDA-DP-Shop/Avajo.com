@@ -1,0 +1,10 @@
+{
+  "name": "avajo",
+  "version": "1.0.0",
+  "description": "Avajo Real Estate",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ]
+}

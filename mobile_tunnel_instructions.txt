@@ -1,0 +1,61 @@
+#how to start client and server
+client : cd client 
+         npm run dev
+
+Server : cd server
+         npm start
+
+
+
+
+# Mobile Device Testing Instructions
+
+To view the live development server on your mobile device, follow these steps:
+
+1. Ensure your development server is running (`npm run dev`).
+2. Open a new terminal window in your project directory (`/Users/devanshpatel/Devansh/project/Aavjo real estate /client`).
+3. Run the following command to start a temporary tunnel:
+   
+   npx localtunnel --port 5173
+
+4. `localtunnel` will output a URL (e.g., `https://some-random-words.loca.lt`).
+5. Open that URL on your mobile phone browser.
+6. The browser will ask you for a "Tunnel Password" to verify you. In your terminal on your computer, run this command to get your IP password:
+
+   curl https://loca.lt/mytunnelpassword
+
+7. Type the IP address that command generates into the website on your phone, and hit Submit. You will now be able to view your site live!
+
+
+
+
+
+
+
+
+###how to deploy on firebase
+
+Step 1: Build your Assets
+Open your terminal in the project directoy and run this to create the production files:
+
+terminal :- 
+cd client
+npm run build
+(I already verified this works seamlessly.)
+
+Step 2: Login to Firebase
+Run this command to link your computer to your Firebase account:
+
+terminal :- firebase login
+
+A browser window will open. Just sign in with your Google account and allow access.
+
+Step 3: Deploy to the World
+Go back to the root folder (the main Aavjo real estate folder) and run:
+
+terminal :-
+cd ..
+firebase deploy --only hosting
+
+#all in one :-
+npm run build && firebase deploy --only hosting

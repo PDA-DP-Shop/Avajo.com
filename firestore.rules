@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. User Profiles
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 2. Listings (Properties)
+    match /listings/{listingId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && (
+        resource.data.userId == request.auth.uid || 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner'
+      );
+    }
+
+    // 3. Saved / Favorites
+    match /saved/{saveId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // 4. Recent Visits
+    match /visits/{visitId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // 5. Inquiries
+    match /inquiries/{inquiryId} {
+      // Anyone can create an inquiry
+      allow create: if true;
+      // Sellers can read inquiries for their properties, buyers can read their own
+      allow read, update, delete: if request.auth != null && (
+        resource.data.sellerId == request.auth.uid || 
+        resource.data.buyerId == request.auth.uid
+      );
+    }
+  }
+}
