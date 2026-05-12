@@ -126,9 +126,19 @@ const AIPriceEstimator = ({ compact = false }) => {
       <button
         onClick={estimate}
         disabled={!form.sqft || !form.location || loading}
-        style={{ width: '100%', padding: '14px', borderRadius: '12px', background: (!form.sqft || !form.location) ? 'rgba(255,94,0,0.3)' : 'var(--accent)', color: '#000', fontWeight: 800, fontSize: '0.875rem', border: 'none', cursor: (!form.sqft || !form.location) ? 'not-allowed' : 'pointer', textTransform: 'uppercase', letterSpacing: '0.15em', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.3s' }}
+        style={{ width: '100%', padding: '14px', borderRadius: '12px', background: (!form.sqft || !form.location) ? 'rgba(255,94,0,0.3)' : 'var(--accent)', color: '#000', fontWeight: 800, fontSize: '0.875rem', border: 'none', cursor: (!form.sqft || !form.location) ? 'not-allowed' : 'pointer', textTransform: 'uppercase', letterSpacing: '0.15em', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.3s', position: 'relative', overflow: 'hidden' }}
       >
-        {loading ? <><RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} /> Estimating...</> : <><Sparkles size={16} /> Estimate Price</>}
+        {loading && (
+          <motion.div
+            initial={{ left: '-100%' }}
+            animate={{ left: '100%' }}
+            transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+            style={{ position: 'absolute', top: 0, height: '100%', width: '30%', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)', zIndex: 1 }}
+          />
+        )}
+        <span style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {loading ? <><RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} /> Analyzing Data...</> : <><Sparkles size={16} /> Estimate Market Price</>}
+        </span>
       </button>
 
       {/* Result */}
@@ -156,11 +166,17 @@ const AIPriceEstimator = ({ compact = false }) => {
                 { label: 'City Base Rate', val: `₹${result.basePerSqft.toLocaleString('en-IN')}/sqft`, icon: MapPin, color: '#60a5fa' },
                 { label: 'Market Trend', val: '+8.5% YoY', icon: Home, color: 'var(--accent)' },
               ].map((s, i) => (
-                <div key={i} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '14px', padding: '16px', textAlign: 'center', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.2 + (i * 0.1) }}
+                  style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '14px', padding: '16px', textAlign: 'center', border: '1px solid rgba(255,255,255,0.05)' }}
+                >
                   <s.icon size={14} color={s.color} style={{ marginBottom: '8px' }} />
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: s.color, marginBottom: '4px' }}>{s.val}</div>
                   <div style={{ fontSize: '0.5625rem', opacity: 0.35, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{s.label}</div>
-                </div>
+                </motion.div>
               ))}
             </div>
 

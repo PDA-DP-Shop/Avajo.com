@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, User, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -10,6 +10,13 @@ const Navbar = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -35,6 +42,21 @@ const Navbar = () => {
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      {/* Scroll Progress Bar */}
+      <motion.div
+        style={{
+          scaleX,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '3px',
+          background: 'var(--accent)',
+          transformOrigin: '0%',
+          zIndex: 10001,
+          boxShadow: '0 0 10px var(--accent)'
+        }}
+      />
       <div className="container nav-container" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr auto' : '1fr auto 1fr', alignItems: 'center', gap: '20px' }}>
         <motion.div whileHover={{ scale: 1.02 }} style={{ display: 'flex', alignItems: 'center' }}>
           <Link to="/" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
